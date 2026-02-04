@@ -573,6 +573,6 @@ footer{
 }
 
 @media (max-width: 640px){
-    .contact-icon{ width: 40px; height: 40px; }
-    .contact-icon img{ width: 18px; height: 18px; }
+    .contact-icon{ width: 45px; height: 45px; }
+    .contact-icon img{ width: 45px; height: 45px; }
 }
