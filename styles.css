@@ -520,25 +520,31 @@ footer{
 /* Mobile header: keeps header compact and make nav scroll horizontally instead of wrapping */
 @media (max-width: 640px){
     header{
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow: hidden;                 /* important: prevents sticky+overflow bugs */
     }
 
     .header-inner{
-        max-width: none;            /* key: don't constrain width on mobile */
-        margin: 0;                  /* key: don't center a scrolling strip */
-        width: max-content;         /* key: size to content so it can scroll */
+        max-width: 100%;
+        margin: 0;
+        width: 100%;
+        overflow-x: auto;                 /* scroll happens here instead */
+        -webkit-overflow-scrolling: touch;
         padding: 10px 12px;
         display: flex;
         align-items: center;
         gap: 10px;
+        scrollbar-width: none;            /* optional: hide scrollbar (Firefox) */
     }
+    .header-inner::-webkit-scrollbar{ display:none; } /* optional */
 
     nav{
-        flex-wrap: nowrap;          /* key: never wrap to a second line */
+        flex-wrap: nowrap;
         white-space: nowrap;
     }
+
+    .navlink{ white-space: nowrap; }
 }
+
 
 /* Make skills logo's smaller on mobile */
 @media (max-width: 640px){
@@ -557,5 +563,13 @@ footer{
         font-size: 13px;            /* optional: slightly smaller */
         line-height: 1.3;
     }
-}
 
+    .contact-icon{
+        width: 40px;
+        height: 40px;
+    }
+    .contact-icon img{
+        width: 18px;
+        height: 18px;
+    }
+}
