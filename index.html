@@ -716,7 +716,16 @@
         function setCurrent(id){
             if(id === current) return;
             current = id;
-            navLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('data-nav') === id));
+
+            navLinks.forEach(a =>
+                a.classList.toggle('is-current', a.getAttribute('data-nav') === id)
+            );
+
+            // Mobile: keep active nav item visible in the horizontally-scrollable header
+            const active = linkById.get(id);
+            if(active && window.matchMedia("(max-width: 640px)").matches){
+                active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            }
         }
 
         const io = new IntersectionObserver((entries) => {
