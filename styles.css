@@ -576,3 +576,17 @@ footer{
     .contact-icon{ width: 45px; height: 45px; }
     .contact-icon img{ width: 45px; height: 45px; }
 }
+
+@media (max-width: 640px){
+    header{
+        position: fixed;      /* more stable than sticky on mobile */
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+
+    /* because header is now fixed, push page content down so it doesn't hide behind it */
+    .wrap{
+        padding-top: 88px;    /* adjust if your header is taller/shorter */
+    }
+}
