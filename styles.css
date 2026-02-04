@@ -169,10 +169,6 @@ nav{
     background: rgba(255,255,255,.08);
     text-decoration: none;
 }
-.btn.primary{
-    border-color: rgba(124,92,255,.55);
-    background: linear-gradient(135deg, rgba(124,92,255,.55), rgba(38,214,166,.22));
-}
 
 /* Generic Card - Border, Panel, Radius and Background */
 .card{
