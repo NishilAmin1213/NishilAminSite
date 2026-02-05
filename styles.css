@@ -71,11 +71,20 @@ header{
     gap: 10px;
     min-width: 180px;
 }
-.brand-badge img{
+.brand-badge{
     width: 36px;
     height: 36px;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.brand-badge img{
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    display: block;
 }
 .brand-name{
     font-weight: 750;
