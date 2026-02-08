@@ -403,6 +403,128 @@ h2{
     to{ opacity: 1; transform: translateY(0); }
 }
 
+/* Testimonials Slider */
+.testimonials-panel{
+    padding: 16px;
+}
+.testimonial-slider{
+    display: grid;
+    gap: 18px;
+}
+.testimonial-track{
+    display: flex;
+    transition: transform .3s ease;
+    will-change: transform;
+}
+.testimonial-slide{
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+}
+.testimonial-media{
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    aspect-ratio: 16 / 9;
+}
+.testimonial-media img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.testimonial-content{
+    display: grid;
+    gap: 14px;
+}
+.testimonial-title{
+    margin: 0;
+    font-size: 20px;
+    font-weight: 820;
+}
+.testimonial-quotes{
+    display: grid;
+    gap: 12px;
+}
+.testimonial-quote{
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    background: rgba(255,255,255,.04);
+}
+.testimonial-quote.client{
+    background: rgba(124,92,255,.08);
+    border-color: rgba(124,92,255,.2);
+}
+.quote-label{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted2);
+    font-weight: 700;
+}
+.testimonial-quote p{
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+.quote-author{
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+}
+.testimonial-controls{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+.testimonial-btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.05);
+    color: var(--text);
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: .18s ease;
+}
+.testimonial-btn:hover{
+    transform: translateY(-1px);
+    background: rgba(255,255,255,.08);
+}
+.testimonial-dots{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.testimonial-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+.testimonial-dot.is-active{
+    background: rgba(124,92,255,.8);
+    border-color: rgba(124,92,255,.8);
+}
+.testimonial-link{
+    width: fit-content;
+}
+.testimonial-slider.is-single .testimonial-controls{
+    display: none;
+}
+
 /* Skills Grid - Responsive Tile Grid with Animations*/
 .skills{
     display: grid;
@@ -520,6 +642,7 @@ footer{
 }
 @media (max-width: 980px){
     .hero{ grid-template-columns: 1fr; }
+    .testimonial-slide{ grid-template-columns: 1fr; }
     .skills{ grid-template-columns: repeat(3, 1fr); }
     .grid-2{ grid-template-columns: 1fr; }
 }

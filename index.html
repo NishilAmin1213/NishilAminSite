@@ -31,6 +31,7 @@
             <a class="navlink" href="#jobs" data-nav="jobs">Services</a>
             <a class="navlink" href="#timeline" data-nav="timeline">Academic Timeline</a>
             <a class="navlink" href="#extra" data-nav="extra">Extracurricular Activities</a>
+            <a class="navlink" href="#testimonials" data-nav="testimonials">Testimonials</a>
             <a class="navlink" href="#skills" data-nav="skills">Skills</a>
             <a class="navlink" href="#contact" data-nav="contact">Contact Information</a>
         </nav>
@@ -148,6 +149,30 @@
         <!-- NEW: boxed container like Timeline -->
         <div class="card panel">
             <div id="extraList" class="milestone-list" aria-label="Extracurricular milestones"></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-head">
+            <h2>Testimonials</h2>
+            <p class="hint">Client projects and feedback</p>
+        </div>
+        <div class="spy-anchor" data-spy="testimonials" aria-hidden="true"></div>
+
+        <div class="card panel testimonials-panel">
+            <div class="testimonial-slider" aria-live="polite">
+                <div class="testimonial-track"></div>
+                <div class="testimonial-controls">
+                    <button class="testimonial-btn" type="button" data-action="prev" aria-label="View previous project">
+                        ‹
+                    </button>
+                    <div class="testimonial-dots" role="tablist" aria-label="Select testimonial project"></div>
+                    <button class="testimonial-btn" type="button" data-action="next" aria-label="View next project">
+                        ›
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -548,6 +573,33 @@
         }
     ];
 
+    const TESTIMONIAL_PROJECTS = [
+        {
+            title: "UCL Research Project Microsite",
+            siteUrl: "https://www.ucl.ac.uk",
+            siteLabel: "Visit UCL",
+            image: {
+                src: "assets/photos/ucl_site.jpeg",
+                alt: "Screenshot of the UCL website landing page"
+            },
+            myQuote: "I delivered a clean, responsive microsite to showcase the research project, focusing on readability, accessibility, and modern visuals.",
+            clientQuote: "Nishil turned our brief into a polished site that looks great on every device and communicates the project clearly.",
+            clientName: "Research Lead, UCL"
+        },
+        {
+            title: "Local Business Service Website",
+            siteUrl: "https://www.ucl.ac.uk",
+            siteLabel: "View project",
+            image: {
+                src: "assets/photos/ucl_site.jpeg",
+                alt: "Screenshot of a responsive service website design"
+            },
+            myQuote: "Designed and built a conversion-focused website with crisp branding, clear messaging, and a simple contact flow.",
+            clientQuote: "The new site has elevated our brand and made it much easier for customers to get in touch.",
+            clientName: "Owner, Local Business"
+        }
+    ];
+
     // -----------------------------
     // Helpers
     // -----------------------------
@@ -738,6 +790,81 @@
         else setCurrent('about');
     }
 
+    function setupTestimonialSlider(){
+        const slider = document.querySelector(".testimonial-slider");
+        if(!slider) return;
+
+        const track = slider.querySelector(".testimonial-track");
+        const dots = slider.querySelector(".testimonial-dots");
+        const prevBtn = slider.querySelector('[data-action="prev"]');
+        const nextBtn = slider.querySelector('[data-action="next"]');
+        const projects = TESTIMONIAL_PROJECTS;
+
+        if(!track || !dots || projects.length === 0) return;
+
+        projects.forEach((project, index) => {
+            const slide = document.createElement("article");
+            slide.className = "testimonial-slide";
+            slide.innerHTML = `
+                <div class="testimonial-media">
+                    <img src="${project.image.src}" alt="${project.image.alt}">
+                </div>
+                <div class="testimonial-content">
+                    <h3 class="testimonial-title">${project.title}</h3>
+                    <div class="testimonial-quotes">
+                        <div class="testimonial-quote">
+                            <span class="quote-label">My notes</span>
+                            <p>${project.myQuote}</p>
+                        </div>
+                        <div class="testimonial-quote client">
+                            <span class="quote-label">Client feedback</span>
+                            <p>“${project.clientQuote}”</p>
+                            <span class="quote-author">— ${project.clientName}</span>
+                        </div>
+                    </div>
+                    <a class="btn testimonial-link" href="${project.siteUrl}" target="_blank" rel="noopener noreferrer">
+                        ${project.siteLabel}
+                    </a>
+                </div>
+            `;
+            track.appendChild(slide);
+
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "testimonial-dot";
+            dot.dataset.index = String(index);
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `View ${project.title}`);
+            dots.appendChild(dot);
+        });
+
+        const dotButtons = Array.from(dots.querySelectorAll(".testimonial-dot"));
+        let currentIndex = 0;
+
+        const update = (index) => {
+            currentIndex = (index + projects.length) % projects.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dotButtons.forEach((dot, dotIndex) => {
+                dot.classList.toggle("is-active", dotIndex === currentIndex);
+                dot.setAttribute("aria-selected", String(dotIndex === currentIndex));
+            });
+        };
+
+        prevBtn?.addEventListener("click", () => update(currentIndex - 1));
+        nextBtn?.addEventListener("click", () => update(currentIndex + 1));
+        dots.addEventListener("click", (event) => {
+            const button = event.target.closest(".testimonial-dot");
+            if(!button) return;
+            update(Number(button.dataset.index));
+        });
+
+        if(projects.length === 1){
+            slider.classList.add("is-single");
+        }
+
+        update(0);
+    }
+
     // -----------------------------
     // Boot
     // -----------------------------
@@ -755,6 +882,7 @@
         prefix: "extra"
     });
 
+    setupTestimonialSlider();
     setupNavScrollSpy();
 </script>
 </body>
