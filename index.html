@@ -571,7 +571,7 @@
           <button class="btn" type="button" data-close>Close</button>
         </div>
         <div class="content">
-          ${item.detail.body.map(p => `<p style="margin:0 0 10px">${escapeHtml(p)}</p>`).join("")}
+          ${item.detail.body.map(p => `<p style="margin:0 0 10px">${p}</p>`).join("")}
         </div>
         <div class="media">
   ${(item.detail.mediaPlaceholders || []).map(m =>
