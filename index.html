@@ -98,15 +98,27 @@
         </div>
     </section>
 
-    <!-- EXTRACURRICULAR -->
-    <section id="extra">
+    <!-- FEATURED PROJECTS -->
+    <section id="projects">
         <div class="section-head">
-            <h2>Extracurricular activities</h2>
+            <h2>Featured Projects</h2>
             <p class="hint">Select an item for more information</p>
         </div>
         <div class="spy-anchor" data-spy="extra" aria-hidden="true"></div>
 
-        <!-- NEW: boxed container like Timeline -->
+        <div class="card panel">
+            <div id="projectList" class="milestone-list" aria-label="Project milestones"></div>
+        </div>
+    </section>
+
+    <!-- EXTRACURRICULAR -->
+    <section id="extra">
+        <div class="section-head">
+            <h2>Extracurricular Activities</h2>
+            <p class="hint">Select an item for more information</p>
+        </div>
+        <div class="spy-anchor" data-spy="extra" aria-hidden="true"></div>
+
         <div class="card panel">
             <div id="extraList" class="milestone-list" aria-label="Extracurricular milestones"></div>
         </div>
@@ -311,7 +323,6 @@
 </script>
 
 <script>
-    // Your existing content data (unchanged)
     const TIMELINE_ITEMS = [
         {
             id: "publication",
@@ -513,6 +524,31 @@
                     "Reaching Grade 8 of LAMDA Public Speaking has enabled me to build a strong foundation when it comes to presenting. " +
                     "By developing my communication, confidence and articulation skills, I am now able to present to a diverse range of audiences. These skills came in handy during the " +
                     "EPQ project that I undertook during my A-Levels. I also used these skills by presenting multiple projects at university and when representing IBM by leading presentations, both inside and outside of the company. "
+                ],
+                mediaPlaceholders: []
+            }
+        },
+    ];
+
+
+    const PROJECT_ITEMS = [
+        {
+            id: "ibmlearning",
+            title: "IBM Learning Courses",
+            subtitle: "July 2022 - July 2023",
+            pill: "Learning",
+            detail: {
+                headline: "IBM Learning Courses",
+                subline: "I completed a number of online courses provided by IBM. This has allowed me to expand my skillset and consolidate any existing skills. " +
+                    "I enjoyed working through the courses and in some cases, they opened my eyes to areas of computing outside of the university curriculum. ",
+                body: [
+                    "• IBM Agile Explorer",
+                    "• Dependency Based Build Fundamentals",
+                    "• Enterprise Design Thinking Practitioner",
+                    "• Python for Data Science",
+                    "• R for Data Science",
+                    "• App Connect (iPaaS) Essentials",
+                    "• Watson Discovery Service Foundations"
                 ],
                 mediaPlaceholders: []
             }
@@ -724,6 +760,12 @@
         listEl: document.getElementById("extraList"),
         items: EXTRA_ITEMS,
         prefix: "extra"
+    });
+
+    setupAccordionMilestones({
+        listEl: document.getElementById("ProjectList"),
+        items: PROJECT_ITEMS,
+        prefix: "project"
     });
 
     setupNavScrollSpy();
