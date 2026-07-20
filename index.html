@@ -315,27 +315,45 @@
     // Your existing content data (unchanged)
     const TIMELINE_ITEMS = [
         {
-            id: "bsc",
-            title: "BSc Computer Science with Industrial Placement - First Class (Hons)",
-            subtitle: "University of Exeter • (September 2020 - June 2024) • Exeter, Devon, UK",
+            id: "publication",
+            title: "Conference Proceeding Publication - ICSE Recode",
+            subtitle: "JMigBench Research Paper • (January 2026) • London, UK",
             pill: "Education",
             detail: {
-                headline: "BSc Computer Science with Industrial Placement",
-                subline: "First-Class (Hons)",
+                headline: "ICSE ReCode 2026 Conference - Publication",
+                subline: "JMigBench: A Benchmark for Evaluating LLMs on Source Code Migration (Java 8 to Java 11)",
                 body: [
-                    "I thoroughly enjoyed studying Computer Science at university, excelling in individual, paired, and group software projects. " +
-                    "The variety of the modules has diversified my skill-set and I am well prepared for work in the software field. I particularly enjoyed the 'Artificial Intelligence and Applications', " +
-                    "'Network and Computer Security', and, 'Web Development' modules.",
+                    "Off the back of my MSc degree, I refined my final research project with help from some PhD students to prepare paper for a publication. " +
+                    "The paper was one of seven papers accepted into the ICSE Recode 2026 conference. This publication was a proud achievement " +
+                    "and a meaningful opportunity to contribute to work beyond the classroom.",
 
-                    "During my time at university, I was introduced to a wide range of computing technologies. these can be seen below in the 'Skills' section.",
+                    "<a href='https://arxiv.org/abs/2602.09930' target='_blank' rel='noopener noreferrer'>Click here to read the publication on arXiv</a><br>" +
+                    "<a href='https://discovery.ucl.ac.uk/id/eprint/10222370/' target='_blank' rel='noopener noreferrer'>Click here to rear the publication via UCL Discovery</a>"
+                ],
+                mediaPlaceholders: []
+            }
+        },
+        {
+            id: "msc",
+            title: "MSc Software Systems Engineering - High Merit",
+            subtitle: "University College London (UCL) • (September 2024  - September 2025) • London, UK",
+            pill: "Education",
+            detail: {
+                headline: "MSc Software Systems Engineering",
+                subline: "High Merit",
+                body: [
+                    "I completed an MSc in Software Systems Engineering at UCL, where I developed a strong, end-to-end engineering mindset " +
+                    "covering the full software lifecycle. My studies spanned a range of in depth and up to date modules including 'Applied Deep Learning', 'Requirements Engineering' and 'Automated Software Engineering'. " +
+                    "The research led teaching structure allowed me to engage directly with current technical methods which sharpened my ability to critically evaluate approaches as opposed to applying existing work. ",
 
-                    "As part of my final year dissertation, I implemented a unique ANPR (Automatic Number Plate Recognition) system using " +
-                    "machine learning techniques. The final package used machine learning to identify a vehicles color, manufacturer, and visible number plate characters. " +
-                    "Combined with public data from the DVLA, my system solved the problem of partially obstructed or obscured number plates by filling in obscured characters with verified possible matches. "
+                    "My final project was an investigation into LLMs. Specifically, the ability of Artificial Intelligence to migrate source code from Java 8 to Java 11. " +
+                    "This project consisted of multiple components, and I had to build a robust dataset to test my chosen LLM. I initially automated this process, however as web scraped data was not reliable, I manually curated a dataset. " +
+                    "I could then prompt an LLM (Mistral Codestral) using my dataset, and compare the LLMs output to my ground truth data. I also automated this process. " +
+                    "The project was engaging, unique, and the findings of my research paper were published published through the ICSE ReCode 2026 Conference."
                 ],
                 mediaPlaceholders: [
-                    { src: "assets/photos/uoe_grad.jpg", alt: "Graduation Photo" },
-                    { src: "assets/certificates/uoe_cert.png", alt: "Degree Certificate" }
+                    { src: "assets/photos/ucl_grad.jpeg", alt: "UCL Graduation Photo" },
+                    { src: "assets/certificates/ucl_cert.jpg", alt: "Degree Certificate" }
                 ]
             }
         },
@@ -366,46 +384,28 @@
             }
         },
         {
-            id: "msc",
-            title: "MSc Software Systems Engineering - High Merit",
-            subtitle: "University College London (UCL) • (September 2024  - September 2025) • London, UK",
+            id: "bsc",
+            title: "BSc Computer Science with Industrial Placement - First Class (Hons)",
+            subtitle: "University of Exeter • (September 2020 - June 2024) • Exeter, Devon, UK",
             pill: "Education",
             detail: {
-                headline: "MSc Software Systems Engineering",
-                subline: "High Merit",
+                headline: "BSc Computer Science with Industrial Placement",
+                subline: "First-Class (Hons)",
                 body: [
-                    "I completed an MSc in Software Systems Engineering at UCL, where I developed a strong, end-to-end engineering mindset " +
-                    "covering the full software lifecycle. My studies spanned a range of in depth and up to date modules including 'Applied Deep Learning', 'Requirements Engineering' and 'Automated Software Engineering'. " +
-                    "The research led teaching structure allowed me to engage directly with current technical methods which sharpened my ability to critically evaluate approaches as opposed to applying existing work. ",
+                    "I thoroughly enjoyed studying Computer Science at university, excelling in individual, paired, and group software projects. " +
+                    "The variety of the modules has diversified my skill-set and I am well prepared for work in the software field. I particularly enjoyed the 'Artificial Intelligence and Applications', " +
+                    "'Network and Computer Security', and, 'Web Development' modules.",
 
-                    "My final project was an investigation into LLMs. Specifically, the ability of Artificial Intelligence to migrate source code from Java 8 to Java 11. " +
-                    "This project consisted of multiple components, and I had to build a robust dataset to test my chosen LLM. I initially automated this process, however as web scraped data was not reliable, I manually curated a dataset. " +
-                    "I could then prompt an LLM (Mistral Codestral) using my dataset, and compare the LLMs output to my ground truth data. I also automated this process. " +
-                    "The project was engaging, unique, and the findings of my research paper were published published through the ICSE ReCode 2026 Conference."
+                    "During my time at university, I was introduced to a wide range of computing technologies. these can be seen below in the 'Skills' section.",
+
+                    "As part of my final year dissertation, I implemented a unique ANPR (Automatic Number Plate Recognition) system using " +
+                    "machine learning techniques. The final package used machine learning to identify a vehicles color, manufacturer, and visible number plate characters. " +
+                    "Combined with public data from the DVLA, my system solved the problem of partially obstructed or obscured number plates by filling in obscured characters with verified possible matches. "
                 ],
                 mediaPlaceholders: [
-                    { src: "assets/photos/ucl_grad.jpeg", alt: "UCL Graduation Photo" },
-                    { src: "assets/certificates/ucl_cert.jpg", alt: "Degree Certificate" }
+                    { src: "assets/photos/uoe_grad.jpg", alt: "Graduation Photo" },
+                    { src: "assets/certificates/uoe_cert.png", alt: "Degree Certificate" }
                 ]
-            }
-        },
-        {
-            id: "publication",
-            title: "Conference Proceeding Publication - ICSE Recode",
-            subtitle: "JMigBench Research Paper • (January 2026) • London, UK",
-            pill: "Education",
-            detail: {
-                headline: "ICSE ReCode 2026 Conference - Publication",
-                subline: "JMigBench: A Benchmark for Evaluating LLMs on Source Code Migration (Java 8 to Java 11)",
-                body: [
-                    "Off the back of my MSc degree, I refined my final research project with help from some PhD students to prepare paper for a publication. " +
-                    "The paper was one of seven papers accepted into the ICSE Recode 2026 conference. This publication was a proud achievement " +
-                    "and a meaningful opportunity to contribute to work beyond the classroom.",
-
-                    "<a href='https://arxiv.org/abs/2602.09930' target='_blank' rel='noopener noreferrer'>Click here to read the publication on arXiv</a><br>" +
-                    "<a href='https://discovery.ucl.ac.uk/id/eprint/10222370/' target='_blank' rel='noopener noreferrer'>Click here to rear the publication via UCL Discovery</a>"
-                ],
-                mediaPlaceholders: []
             }
         },
     ];
