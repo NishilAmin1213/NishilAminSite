@@ -518,9 +518,9 @@
             id: "publication",
             title: "Conference Proceeding Publication - ICSE Recode 2026",
             subtitle: "JMigBench Research Paper • (January 2026) • London, UK",
-            pill: "Publication",
+            pill: "Python & AI Research",
             detail: {
-                headline: "ICSE ReCode 2026 Conference - Publication",
+                headline: "Publication - ICSE ReCode 2026 Conference",
                 subline: "JMigBench: A Benchmark for Evaluating LLMs on Source Code Migration (Java 8 to Java 11)",
                 body: [
                     "Off the back of my MSc degree, I refined my final research project with help from some PhD students to prepare paper for a publication. " +
@@ -537,12 +537,53 @@
             id: "MLANPR",
             title: "Machine Learning ANPR Camera",
             subtitle: "Dissertation - Undergraduate Degree • (June 2024) • Exeter, Devon",
-            pill: "Education",
+            pill: "Python - Machine Learning",
             detail: {
-                headline: "University of Exeter - Individual Dissertation Project",
+                headline: "Individual Dissertation - University of Exeter",
                 subline: "",
                 body: [
-                    "TO BE POPULATED"
+                    "As my undergraduate dissertation project, I designed and developed an enhanced Automatic Number Plate Recognition " +
+                    "(ANPR) system capable of identifying vehicles even when registration plates were partially obscured or contained missing " + 
+                    "characters. Unlike conventional ANPR systems that rely solely on successful OCR, my solution combined machine " + 
+                    "learning predictions with live vehicle records from the DVLA Vehicle Enquiry Service (VES) to infer likely " + 
+                    "registration numbers and validate them against the vehicle's predicted make and colour which were identified using " + 
+                    "machine learning techniques. This demonstrated how multiple sources of evidence could be combined to produce a more " + 
+                    "resilient vehicle identification system which solves a real world problem.",
+
+                    "One major challenge was the lack of a suitable UK-specific training dataset, so I engineered my own end-to-end data collection pipeline. " + 
+                    "Using Python, Selenium, BeautifulSoup and lxml, I developed a web scraper that collected publicly accessible vehicle listings from AutoTrader "
+                    "to collate labelled training data for vehicle make, model and registration information. To prevent a class imbalance, the scraper dynamically " + 
+                    "identified manufacturers with more than 5,000 active listings and collected 1,000 labelled images per manufacturer, producing a dataset covering " + 
+                    "23 of the UK's most common vehicle brands. I set up the data collection pipeline to run on an Ubuntu virtual machine on the Google Cloud Platform " +
+                    "using google cloud storage buckets to hold the dataset.",
+
+                    "Model development was performed using Google Colab, leveraging GPU acceleration with TensorFlow and Keras. I iteratively trained and" + 
+                    " evaluated multiple deep learning models, comparing custom convolutional neural networks against modern transfer learning approaches to " + 
+                    "identify the most effective architecture for each task. The final system used a bespoke CNN for vehicle colour recognition and a fine-tuned " + 
+                    "ConvNeXtLarge model, pre-trained on ImageNet-1K, for vehicle make recognition. The resulting models achieved 90.6% and 90.1% classification " + 
+                    "accuracy respectively on unseen test datasets.",
+                      ],
+                mediaPlaceholders: []
+            }
+        },
+        {
+            id: "evchargerscanner",
+            title: "Pod Point Availability Scanner",
+            subtitle: "Personal Project - October 2023",
+            pill: "Personal Project - Pod Point Availability Scanner",
+            detail: {
+                headline: "Python - Web Scraping",
+                subline: "",
+                body: [
+                    "To solve a real-world problem I encountered while relying on public EV charging, I developed a Python application " + 
+                    "that automatically monitored the availability of a specific Pod Point charging station. The application periodically " + 
+                    "web scraped the Pod Point website, extracted the live status of the selected charger, and generated an on-screen " + 
+                    "notification as soon as it became available. This provided me with free, real-time availability alerts without " + 
+                    "relying on a paid third-party service. The project was built using modular Python functions and " + 
+                    "made use of libraries including BeautifulSoup with lxml for HTML parsing, urllib for retrieving web content, " + 
+                    "tkinter for the graphical user interface, and the logging library for event tracking. This project strengthened my " + 
+                    "practical Python development skills, particularly in web scraping, automation, " + 
+                    "event-driven programming. I enjoyed the satisfaction of building software to solve one of my own real world problems."
                       ],
                 mediaPlaceholders: []
             }
